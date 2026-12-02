@@ -1,6 +1,7 @@
 'use client';
 
-import { cardAnchor, type Metric } from '../projects/projects';
+import { cardAnchor } from '../projects/anchors';
+import type { Metric } from '../projects/projects';
 import { CARD_TARGET_EVENT } from './useHashTarget';
 
 /* 각진 모노 태그 — 홈 프로젝트 카드의 스택 태그와 같은 언어(rounded-[6px] + 모노 라벨).

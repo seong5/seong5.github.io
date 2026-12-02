@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { useCallback, useMemo, useState } from 'react';
-import { cardAnchor, type Trouble } from '../projects/projects';
+import { cardAnchor } from '../projects/anchors';
+import type { Trouble } from '../projects/projects';
 import { Eyebrow, Panel } from './primitives';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { useHashTarget } from './useHashTarget';

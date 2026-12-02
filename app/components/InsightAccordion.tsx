@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { useCallback, useMemo, useState } from 'react';
-import { cardAnchor, type Insight } from '../projects/projects';
+import { cardAnchor } from '../projects/anchors';
+import type { Insight } from '../projects/projects';
 import {
   Accordion,
   AccordionContent,
