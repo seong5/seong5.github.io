@@ -1,14 +1,11 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 import { PANEL_SHOT, cardPicks, projects, type Project } from '../projects/projects';
+import ProjectGrid from './ProjectGrid';
 import { RevealGroup, RevealItem } from './Reveal';
 import SectionHead from './SectionHead';
 import Tilt from './Tilt';
 import { Badge } from './ui/badge';
-import { Button } from './ui/button';
 
 const INITIAL_COUNT = 3;
 
@@ -151,11 +148,9 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
+/* 서버 컴포넌트다 — 'use client'를 붙이면 projects 본문 전체(140KB)가 클라이언트 번들에 실린다.
+   상태가 필요한 더보기 토글만 ProjectGrid로 떼어 렌더된 카드를 넘긴다 */
 export default function Projects() {
-  const [showAll, setShowAll] = useState(false);
-  const rest = projects.slice(INITIAL_COUNT);
-  const visible = showAll ? projects : projects.slice(0, INITIAL_COUNT);
-
   return (
     <section id="projects" className="mx-auto max-w-page scroll-mt-20 px-7 pt-[68px] pb-10">
       <SectionHead
@@ -183,33 +178,14 @@ export default function Projects() {
           이미지가 없는 텍스트 카드라 데스크톱에서 숨겨도 요청이 0건이다.
           ⚠️ cardPicks()가 card.picks와 work 리드인의 정합을 빌드타임에 강제하는 유일한
           장치다 — 이 그리드를 지우면 그 검사도 같이 사라진다 */}
-      <RevealGroup id="project-grid" className="grid grid-cols-1 gap-3.5 wrap:hidden">
-        {visible.map((p) => (
+      <ProjectGrid
+        initial={INITIAL_COUNT}
+        cards={projects.map((p) => (
           <RevealItem key={p.slug}>
             <ProjectCard p={p} />
           </RevealItem>
         ))}
-      </RevealGroup>
-
-      {rest.length > 0 ? (
-        <Button
-          variant="dashed"
-          size="panel"
-          onClick={() => setShowAll((v) => !v)}
-          aria-expanded={showAll}
-          aria-controls="project-grid"
-          className="mt-4 wrap:hidden"
-        >
-          {showAll ? (
-            <>
-              접기
-              <span aria-hidden>↑</span>
-            </>
-          ) : (
-            `프로젝트 더보기 (+${rest.length})`
-          )}
-        </Button>
-      ) : null}
+      />
     </section>
   );
 }

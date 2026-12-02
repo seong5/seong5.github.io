@@ -1,17 +1,11 @@
+import type { MetricTarget } from './anchors';
+
 export type ProjectLink = {
   label: string;
   href: string;
   /** 운영을 멈춘 배포처럼 지금은 열리지 않는 링크 — 버튼은 남기되 누를 수 없게 그린다 */
   disabled?: boolean;
 };
-
-/** 지표 뱃지가 가리키는 상세 카드 — 종류 + 배열상 1-based 순번 */
-export type MetricTarget = { kind: 'insight' | 'trouble'; index: number };
-
-/** 앵커 id — 뱃지의 href와 카드의 id가 이 함수 하나를 공유한다 */
-export function cardAnchor(t: MetricTarget): string {
-  return `${t.kind}-${t.index}`;
-}
 
 /** 정량 지표 — 주요 성과 상단 뱃지 (스캔 시 눈에 박히는 숫자) */
 export type Metric = {
