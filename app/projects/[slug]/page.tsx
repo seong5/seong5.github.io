@@ -96,7 +96,7 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
             className="flex items-center gap-2 font-mono text-meta tracking-[0.1em] text-foreground transition-colors hover:text-primary-strong"
           >
             <span aria-hidden>←</span>
-            <span>PROJECTS</span>
+            <span>프로젝트 목록</span>
           </Link>
           <span aria-hidden className="h-4 w-px bg-border" />
           <span className="text-label font-semibold tracking-[-0.01em]">

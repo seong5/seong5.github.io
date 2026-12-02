@@ -8,8 +8,8 @@ import { Button, buttonVariants } from './ui/button';
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-page px-7 pt-[92px] pb-20">
-      <div className="fade-in-slow mb-10">
+    <section id="top" className="mx-auto max-w-page px-7 pt-10 pb-20">
+      <div className="fade-in-slow mb-6">
         <span className="font-mono text-meta tracking-[0.14em] text-muted-foreground">
           {KICKER}
         </span>
@@ -32,7 +32,7 @@ export default function Hero() {
       {/* 사진 레일 + 텍스트 한 줄기. 리드와 본문을 나란히 두면 텍스트가 가로를
           넓게 먹어 사진이 눌린다. 세로로 쌓아 비는 폭을 사진에 넘긴다.
           flex-wrap이라 좁아지면 사진이 한 줄을 차지하며 접힌다. */}
-      <div className="mt-14 flex flex-wrap items-start gap-11">
+      <div className="mt-10 flex flex-wrap items-start gap-11">
         {/* 증명사진을 얼굴 기준 정사각으로 구운 크롭본. 240px에 묶는 이유는 선명도다 —
             원본이 413px뿐이라 300px로 키우면 고밀도 화면에서 1.45배 늘어나 부옇게 보인다.
             240px이면 1.16배라 사실상 원본 그대로 찍힌다.
@@ -52,15 +52,16 @@ export default function Hero() {
           className="pointer-events-none size-[clamp(160px,22vw,240px)] shrink-0 select-none rounded-chip border border-border object-cover"
         />
 
-        {/* max-w를 660px에 묶는 이유 — 본문 세 문장이 44~60자라 이 폭에서 모두 두 줄로
-            떨어진다. 폭을 다 주면 둘째 문장만 한 줄이 되어 덩어리가 들쭉날쭉해진다.
+        {/* max-w를 800px까지 여는 이유 — 본문 세 문장이 44~60자라 660px에서는 첫째·셋째만
+            두 줄로 넘어가 마지막 어절이 홀로 떨어졌다. 데스크톱에서 세 문장이 모두 한 줄에
+            서는 폭까지 열어 덩어리를 고르게 하고, 그만큼 CTA가 첫 화면 안으로 올라온다.
             본문 세 문장은 각각 독립 <p>다. <br />로 고정하면 뷰포트마다 조각 줄이 생긴다. */}
-        <div className="flex min-w-[310px] max-w-[660px] flex-1 basis-[440px] flex-col gap-9">
-          {/* 리드만 두 행으로 끊는다 — 아래 본문 세 문장과 달리 문장이 하나뿐이라
-              행이 밀리지 않는다. 좁은 폭에서는 각 행이 자연스럽게 한 번 더 접힌다. */}
+        <div className="flex min-w-[310px] max-w-[800px] flex-1 basis-[440px] flex-col gap-6">
+          {/* 리드는 한 문장으로 잇는다 — 800px 열에서 28px 글자가 한 줄에 선다.
+              LEAD를 두 조각으로 둔 채 여기서만 붙이는 이유는 OG 이미지가 같은 상수를
+              두 행으로 쓰기 때문이다. 좁은 폭에서는 break-keep이 어절 단위로 접는다. */}
           <p className="text-quote font-semibold tracking-[-0.02em] text-pretty break-keep">
-            <span className="block">{LEAD.line1}</span>
-            <span className="block">{LEAD.line2}</span>
+            {LEAD.line1} {LEAD.line2}
           </p>
           <div className="flex flex-col gap-[18px] text-read text-muted-foreground text-pretty break-keep">
             {INTRO.map((t) => (
@@ -70,7 +71,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mt-13 flex flex-wrap gap-2.5">
+      <div className="mt-9 flex flex-wrap gap-2.5">
         <Button asChild size="track">
           <a href="#projects">
             프로젝트 보기

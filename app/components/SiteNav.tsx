@@ -59,7 +59,10 @@ export default function SiteNav() {
     // 그 구간에서 섹션 제목이 헤더 뒤에 가리므로 실제 높이를 잰다.
     const headerH = document.querySelector('header')?.offsetHeight ?? 64;
     const y = el.getBoundingClientRect().top + window.scrollY - headerH;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    // behavior를 넘기지 않는다 — 기본값 'auto'는 CSS scroll-behavior를 따르므로
+    // globals.css의 smooth와 prefers-reduced-motion 해제가 그대로 적용된다.
+    // 'smooth'를 명시하면 CSS를 덮어써 "동작 줄이기" 설정이 무시된다.
+    window.scrollTo({ top: y });
     setActive(id);
     history.replaceState(null, '', `#${id}`);
   };

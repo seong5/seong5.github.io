@@ -44,7 +44,7 @@
   --text-title--line-height: 1.25; /* 제목용. 이 값이라야 호출부가 leading을 덮어쓰지 않는다 */
 
   /* 디스플레이 티어 — 반응형이라 clamp 프리셋으로 둔다 */
-  --text-h1: clamp(3.25rem, 11vw, 9.25rem); /* 히어로 52→148px */
+  --text-h1: clamp(3.25rem, 11vw, 6.5rem); /* 히어로 52→104px */
   --text-h1--line-height: 0.92;
   --text-h1-sub: clamp(2.125rem, 5.4vw, 4.25rem); /* 상세 h1 34→68px */
   --text-h1-sub--line-height: 1.08;
@@ -489,7 +489,7 @@
 /* 홈 히어로 전용 — "From Idea"는 왼쪽에서, "to Production."은 오른쪽에서.
    문장의 뜻(아이디어 → 출시)을 좌우 이동으로 옮긴 것이라 장식이 아니다.
    상세 페이지 h1도 .rise-line 을 쓰므로 기존 클래스는 건드리지 않고 따로 만든다.
-   이동 거리를 em 으로 두는 이유 — text-h1 이 clamp(52px…148px) 라 px 고정값은
+   이동 거리를 em 으로 두는 이유 — text-h1 이 clamp(52px…104px) 라 px 고정값은
    모바일에서 과하고 데스크톱에서 밋밋해진다. */
 @keyframes slideInLeft {
   from {
