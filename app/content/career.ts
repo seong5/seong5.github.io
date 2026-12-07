@@ -68,7 +68,10 @@ export const JOURNEY_PROLOGUE: {
   label: '서비스업 · 해외 경험',
   items: [
     // 기간 미확인 — 확인되면 period를 채우고, 2018.11 이전이면 위 span도 앞당길 것
-    { org: '전통과자 생산 · 와플 판촉행사', role: 'F&B 현장직' },
+    // "새로 지어내지 않는다" 규칙의 예외 — resume에 없는 회사명을 본인 요청으로 넣었다(2026-12-07).
+    // 두 업무 모두 이 회사에서 했다. 다른 항목처럼 소속을 제목에, 한 일을 아랫줄에 둔다
+    // role의 \n은 Journey에서 whitespace-pre-line으로 줄바꿈된다 — 업무 두 가지를 한 줄씩 세운다
+    { org: '서울쿠키컴퍼니', role: '전통과자 생산\n와플 팝업스토어' },
     { period: '2018.11 — 2019.06', org: '호주 워킹홀리데이', role: 'Sydney, AU' },
     { period: '2023.01 — 2025.01', org: 'JFounders', role: 'F&B 사업부 · 지점장' },
   ],

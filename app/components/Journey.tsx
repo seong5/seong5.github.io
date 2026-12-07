@@ -94,7 +94,7 @@ export default function Journey() {
               {JOURNEY_PROLOGUE.items.map((it) => (
                 <div key={it.org} className="flex flex-col">
                   <span className="text-label font-medium break-keep">{it.org}</span>
-                  <span className="text-label text-muted-foreground break-keep">{it.role}</span>
+                  <span className="text-label whitespace-pre-line text-muted-foreground break-keep">{it.role}</span>
                 </div>
               ))}
             </div>
