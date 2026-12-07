@@ -64,7 +64,7 @@ export const JOURNEY_PROLOGUE: {
   label: string;
   items: JourneyPrologueItem[];
 } = {
-  span: '2018.11 — 2025.01',
+  span: '2018.11 - 2025.01',
   label: '서비스업 · 해외 경험',
   items: [
     // 기간 미확인 — 확인되면 period를 채우고, 2018.11 이전이면 위 span도 앞당길 것
@@ -72,15 +72,15 @@ export const JOURNEY_PROLOGUE: {
     // 두 업무 모두 이 회사에서 했다. 다른 항목처럼 소속을 제목에, 한 일을 아랫줄에 둔다
     // role의 \n은 Journey에서 whitespace-pre-line으로 줄바꿈된다 — 업무 두 가지를 한 줄씩 세운다
     { org: '서울쿠키컴퍼니', role: '전통과자 생산\n와플 팝업스토어' },
-    { period: '2018.11 — 2019.06', org: '호주 워킹홀리데이', role: 'Sydney, AU' },
-    { period: '2023.01 — 2025.01', org: 'JFounders', role: 'F&B 사업부 · 지점장' },
+    { period: '2018.11 - 2019.06', org: '호주 워킹홀리데이', role: 'Sydney, AU' },
+    { period: '2023.01 - 2025.01', org: 'JFounders', role: 'F&B 사업부 · 지점장' },
   ],
 };
 
 export const JOURNEY: JourneyNode[] = [
   {
     id: 'codeit',
-    period: '2025.02 — 2025.08',
+    period: '2025.02 - 2025.08',
     org: '코드잇 스프린트',
     role: ['프론트엔드 15기', '기술 스택 학습', '팀 프로젝트 진행'],
     kind: 'education',
@@ -88,7 +88,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'sub-fc',
-    period: '2025.08 — 현재',
+    period: '2025.08 - 현재',
     org: 'SUB-FC',
     role: ['팀 매니지먼트 서비스', '기획·개발·배포', '실사용자 20명 확보'],
     kind: 'project',
@@ -96,7 +96,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'ddd',
-    period: '2025.12 — 2026.01',
+    period: '2025.12 - 2026.01',
     org: '똑똑한개발자',
     role: ['프론트엔드 · TF팀', '사업제안서 생성 자동화', '디자인 시스템 구축'],
     kind: 'work',
@@ -104,7 +104,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'umust',
-    period: '2026.03 — 2026.06',
+    period: '2026.03 - 2026.06',
     org: 'UMUST R&D',
     role: ['프론트엔드 · IT팀', '어드민 시스템 개발', 'ERP·CRO 서비스 구축'],
     kind: 'work',
@@ -112,7 +112,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'claude-log',
-    period: '2026.04 — 현재',
+    period: '2026.04 - 현재',
     org: 'Claude Log',
     // AI 활용 — 설계 대안 비교를 Claude Code로 검증하고 리뷰용 sub-agent를 구성했다(projects.ts claude-log highlights)
     role: ['1인 개발', 'macOS 메뉴바 앱', 'AI 활용 개발'],
@@ -121,7 +121,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'sqld',
-    period: '2026.07 — 2026.08',
+    period: '2026.07 - 2026.08',
     org: 'SQLD 준비',
     // "새로 지어내지 않는다" 규칙의 예외 — resume에 없는 항목을 본인 요청으로 넣었다(2026-10-13).
     // 취득이 아니라 학습 — 불합격이라 뱃지도 '학습'이다. 합격하면 kind·문구를 함께 바꿀 것
@@ -130,7 +130,7 @@ export const JOURNEY: JourneyNode[] = [
   },
   {
     id: 'dajeonghae',
-    period: '2026.08 — 현재',
+    period: '2026.08 - 현재',
     org: '다정해',
     // 심사 — 첫 제출이 지침 2.1로 반려된 뒤 신고·차단을 구현해 통과했다(projects.ts dajeonghae work OPERATION)
     role: ['1인 개발', 'iOS 앱 개발', 'App Store 출시 완료', '심사·배포 과정 경험'],

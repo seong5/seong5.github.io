@@ -62,7 +62,7 @@ export default function Journey() {
         title="Journey"
         className="mb-6"
         action={
-          <span className="font-mono text-meta tracking-[0.1em] text-muted-foreground">2018 — NOW</span>
+          <span className="font-mono text-meta tracking-[0.1em] text-muted-foreground">2018 - NOW</span>
         }
       />
 

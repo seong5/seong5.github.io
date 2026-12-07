@@ -232,9 +232,9 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
                       </span>
                       <ul className="m-0 flex list-disc flex-col gap-3.5 pl-5 marker:text-primary-strong">
                         {g.items.map((i) => {
-                          // InsightAccordion 의 step 제목과 같은 ' — ' 규약.
+                          // 리드인과 설명을 ' - '로 나눈다. InsightAccordion 제목은 여전히 ' — '를 쓴다.
                           // 구분자가 없으면 통째로 평문이라 다른 프로젝트는 그대로다.
-                          const at = i.indexOf(' — ');
+                          const at = i.indexOf(' - ');
                           return (
                             <li
                               key={i}
