@@ -72,6 +72,12 @@ export type Shot = {
   h: number;
   alt?: string;
   caption?: string;
+  /**
+   * 화면 녹화(mp4, public 기준). 있으면 이미지 대신 영상으로 렌더하고
+   * src는 poster로 쓴다 - 로드 전과 동작 줄이기에서 보이는 정지 화면이다.
+   * w·h는 영상의 픽셀 크기와 같아야 한다.
+   */
+  video?: string;
 };
 
 export type Project = {
@@ -618,9 +624,29 @@ export const projects: Project[] = [
     ],
     image: '/projects/claude-log-1-card.webp',
     gallery: [
-      { src: '/projects/claude-log-1.webp', w: 920, h: 1162 },
-      { src: '/projects/claude-log-2.webp', w: 926, h: 996 },
-      { src: '/projects/claude-log-3.webp', w: 1324, h: 64 },
+      // 메뉴바 띠 캡처(claude-log-3.webp)는 뺐다 — 영상이 메뉴바에서 패널로 이어지는 흐름째 보여준다
+      {
+        src: '/projects/claude-log-demo-poster.webp',
+        video: '/projects/claude-log-demo.mp4',
+        w: 720,
+        h: 934,
+        alt: 'Claude Log 메뉴바에서 상세 패널을 여는 화면 녹화',
+        caption: '메뉴바 - 사용률(%)을 누르면 상세 패널이 열립니다.',
+      },
+      {
+        src: '/projects/claude-log-1.webp',
+        w: 920,
+        h: 1162,
+        alt: 'Claude Log 플랜 사용 한도 화면',
+        caption: '사용 한도 - 현재 세션과 주간 한도 사용률, 초기화까지 남은 시간을 보여줍니다.',
+      },
+      {
+        src: '/projects/claude-log-2.webp',
+        w: 926,
+        h: 996,
+        alt: 'Claude Log 모델별 사용량과 활동 히트맵 화면',
+        caption: '통계 - 모델별 사용량과 날짜별 사용 기록 히트맵을 보여줍니다.',
+      },
     ],
     metrics: [
       { value: 'v1.0.8', label: '배포 버전 · GitHub Releases' },

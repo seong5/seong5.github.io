@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BackToTop from '../../components/BackToTop';
+import GalleryVideo from '../../components/GalleryVideo';
 import InsightAccordion from '../../components/InsightAccordion';
 import MetricBadges from '../../components/MetricBadges';
 import ProjectToc, { type TocSection } from '../../components/ProjectToc';
@@ -197,13 +198,23 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
                       <RevealItem key={m.src}>
                         <figure className="m-0 flex flex-col gap-2.5">
                           <div className="overflow-hidden rounded-media border border-border bg-muted">
-                            <Image
-                              src={m.src}
-                              alt={m.alt ?? `${project.title} 화면`}
-                              width={m.w}
-                              height={m.h}
-                              className="w-full"
-                            />
+                            {m.video ? (
+                              <GalleryVideo
+                                src={m.video}
+                                poster={m.src}
+                                width={m.w}
+                                height={m.h}
+                                label={m.alt ?? `${project.title} 화면 녹화`}
+                              />
+                            ) : (
+                              <Image
+                                src={m.src}
+                                alt={m.alt ?? `${project.title} 화면`}
+                                width={m.w}
+                                height={m.h}
+                                className="w-full"
+                              />
+                            )}
                           </div>
                           {m.caption ? (
                             <figcaption className="text-label text-muted-foreground break-keep">
