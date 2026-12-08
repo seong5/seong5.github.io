@@ -22,10 +22,10 @@ const jetBrainsMono = JetBrains_Mono({
 
 // 한글 본문은 Pretendard (globals.css의 --font-sans 체인)
 
-const title = '신성오 — Frontend Developer';
-const alt = '신성오 — Frontend Developer 포트폴리오';
+const title = '신성오 - Frontend Developer';
+const alt = '신성오 - Frontend Developer 포트폴리오';
 const description =
-  '신성오 (Shin Seong-oh) — 사용자 경험 개선의 우선순위를 읽어내고, 끊임없는 도전으로 서비스의 성장을 증명하는 프론트엔드 개발자 포트폴리오.';
+  '신성오 (Shin Seong-oh) - 사용자 경험 개선의 우선순위를 읽어내고, 끊임없는 도전으로 서비스의 성장을 증명하는 프론트엔드 개발자 포트폴리오.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://seong5.github.io'),

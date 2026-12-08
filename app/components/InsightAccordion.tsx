@@ -65,14 +65,14 @@ export default function InsightAccordion({ insights }: { insights: Insight[] }) 
 
           <AccordionContent className="flex flex-col gap-[22px] px-6 pb-[26px]">
             {n.intro ? (
-              <p className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep">
+              <p className="text-read text-muted-foreground text-pretty break-keep">
                 {n.intro}
               </p>
             ) : null}
             {n.steps.map((s) => {
-              // 제목이 "핵심어 — 부연" 구조면 핵심어에만 형광펜을 긋는다.
+              // 제목이 "핵심어 - 부연" 구조면 핵심어에만 형광펜을 긋는다.
               // 구분자가 없으면 밴드를 걸지 않는다 — 제목 전체를 칠하면 강조가 기본 상태가 된다.
-              const at = s.title.indexOf(' — ');
+              const at = s.title.indexOf(' - ');
               const lead = at === -1 ? '' : s.title.slice(0, at);
               const tail = at === -1 ? s.title : s.title.slice(at);
               return (
@@ -87,7 +87,7 @@ export default function InsightAccordion({ insights }: { insights: Insight[] }) 
                     {s.points.map((pt) => (
                       <li
                         key={pt}
-                        className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep"
+                        className="text-read text-muted-foreground text-pretty break-keep"
                       >
                         {pt}
                       </li>
