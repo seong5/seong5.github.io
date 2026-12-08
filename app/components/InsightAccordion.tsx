@@ -65,7 +65,7 @@ export default function InsightAccordion({ insights }: { insights: Insight[] }) 
 
           <AccordionContent className="flex flex-col gap-[22px] px-6 pb-[26px]">
             {n.intro ? (
-              <p className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep">
+              <p className="text-read text-muted-foreground text-pretty break-keep">
                 {n.intro}
               </p>
             ) : null}
@@ -87,7 +87,7 @@ export default function InsightAccordion({ insights }: { insights: Insight[] }) 
                     {s.points.map((pt) => (
                       <li
                         key={pt}
-                        className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep"
+                        className="text-read text-muted-foreground text-pretty break-keep"
                       >
                         {pt}
                       </li>

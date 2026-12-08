@@ -74,7 +74,7 @@ export default function TroubleCard({ t, index }: { t: Trouble; index: number })
           <div className="flex flex-col gap-[18px] px-7 pb-7">
             <div className="flex flex-col gap-2 rounded-inset bg-muted px-5 py-[18px]">
               <Eyebrow>CAUSE</Eyebrow>
-              <p className="max-w-[44em] text-read text-pretty break-keep">{t.cause}</p>
+              <p className="text-read text-pretty break-keep">{t.cause}</p>
             </div>
 
             {t.compare ? (
@@ -112,7 +112,7 @@ export default function TroubleCard({ t, index }: { t: Trouble; index: number })
 
             <div className="flex flex-col gap-2">
               <Eyebrow>PROBLEM</Eyebrow>
-              <p className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep">
+              <p className="text-read text-muted-foreground text-pretty break-keep">
                 {t.problem}
               </p>
             </div>
@@ -121,7 +121,7 @@ export default function TroubleCard({ t, index }: { t: Trouble; index: number })
               <Eyebrow>ACTION</Eyebrow>
               <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5">
                 {t.actions.map((a) => (
-                  <li key={a} className="max-w-[44em] text-read text-pretty break-keep">
+                  <li key={a} className="text-read text-pretty break-keep">
                     {a}
                   </li>
                 ))}
@@ -130,7 +130,7 @@ export default function TroubleCard({ t, index }: { t: Trouble; index: number })
 
             <div className="flex flex-col gap-2 border-t border-border pt-4">
               <Eyebrow>LEARNED</Eyebrow>
-              <p className="max-w-[44em] text-read font-medium text-pretty break-keep">{t.lesson}</p>
+              <p className="text-read font-medium text-pretty break-keep">{t.lesson}</p>
             </div>
           </div>
         </CollapsibleContent>
