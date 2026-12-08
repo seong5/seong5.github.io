@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const project = getProject(slug);
   if (!project) return { title: 'Project not found' };
 
-  const title = `${project.title} — 신성오`;
+  const title = `${project.title} - 신성오`;
   const ogImage = project.image ?? project.gallery?.[0]?.src;
 
   return {
@@ -243,7 +243,7 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
                       </span>
                       <ul className="m-0 flex list-disc flex-col gap-3.5 pl-5 marker:text-primary-strong">
                         {g.items.map((i) => {
-                          // 리드인과 설명을 ' - '로 나눈다. InsightAccordion 제목은 여전히 ' — '를 쓴다.
+                          // 리드인과 설명을 ' - '로 나눈다. InsightAccordion 소제목도 같은 구분자를 쓴다.
                           // 구분자가 없으면 통째로 평문이라 다른 프로젝트는 그대로다.
                           const at = i.indexOf(' - ');
                           return (
@@ -361,7 +361,7 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
 
         <footer>
           <p className="m-0 py-10 pb-18 font-mono text-meta text-muted-foreground">
-            © 2026 신성오 (Shin Seong-oh) — All rights reserved.
+            © 2026 신성오 (Shin Seong-oh) - All rights reserved.
           </p>
         </footer>
       </div>
