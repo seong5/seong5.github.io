@@ -1270,7 +1270,7 @@ export const projects: Project[] = [
       },
     ],
     resumeBullets: [
-      '제안서 목록 API 1.4MB → 206KB (85%↓) 최적화',
+      '제안서 목록 API ==1.4MB → 206KB (85%↓)== 최적화',
       'Mutation 후 리페치 제거로 네트워크 요청 50% 절감',
       'Admin 사용자 트래킹 직접 구현',
     ],
@@ -1451,7 +1451,7 @@ export const projects: Project[] = [
       },
     ],
     resumeBullets: [
-      'Lighthouse Performance 71 → 99점 (서버 컴포넌트 전환)',
+      'Lighthouse Performance ==71 → 99점== (서버 컴포넌트 전환)',
       'Supabase Broadcast로 실시간 알림 정확도 개선',
       '실사용자 20명 확보·피드백 기반 UI/UX 고도화',
     ],

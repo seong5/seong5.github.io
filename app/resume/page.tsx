@@ -234,7 +234,7 @@ function Entry({
                 className="grid grid-cols-[10px_1fr] gap-x-2 text-[0.8125rem] font-normal leading-[1.5] text-charcoal"
               >
                 <span className="text-mute">•</span>
-                <span>{p}</span>
+                <span>{marked(p, 'resume-hl')}</span>
               </li>
             ))}
           </ul>
