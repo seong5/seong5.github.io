@@ -9,8 +9,8 @@ import PrintButton from './PrintButton';
 import './print.css';
 
 export const metadata: Metadata = {
-  title: '입사지원서 — 신성오 (SHIN SEONG-OH)',
-  description: '신성오 (SHIN SEONG-OH) — 프론트엔드 개발자 입사지원서 (2026).',
+  title: '입사지원서 - 신성오 (SHIN SEONG-OH)',
+  description: '신성오 (SHIN SEONG-OH) - 프론트엔드 개발자 입사지원서 (2026).',
 };
 
 const PORTFOLIO_PROJECTS_URL = 'https://seong5.github.io/#projects';
@@ -90,7 +90,7 @@ const PROJECTS_PAGE_2 = PROJECTS.slice(4);
 
 const CAREER = [
   {
-    period: '2026.03 — 2026.06',
+    period: '2026.03 - 2026.06',
     tag: '3개월',
     title: 'UMUST R&D',
     org: '프론트엔드 인턴 · 사업부 IT팀',
@@ -101,7 +101,7 @@ const CAREER = [
     ],
   },
   {
-    period: '2025.12 — 2026.01',
+    period: '2025.12 - 2026.01',
     tag: '1개월',
     title: '똑똑한개발자',
     org: '프론트엔드 인턴 · TF팀',
@@ -111,7 +111,7 @@ const CAREER = [
     ],
   },
   {
-    period: '2023.01 — 2025.01',
+    period: '2023.01 - 2025.01',
     tag: '2년',
     title: 'JFounders',
     org: 'F&B 사업부 · 지점장',
@@ -123,7 +123,7 @@ const CAREER = [
     ],
   },
   {
-    period: '2018.11 — 2019.06',
+    period: '2018.11 - 2019.06',
     tag: '7개월',
     title: '호주 워킹홀리데이',
     org: 'Sydney, AU',
@@ -136,18 +136,18 @@ const CAREER = [
 
 const EDUCATION = [
   {
-    period: '2025.02 — 2025.08',
-    title: '코드잇 스프린트 — 프론트엔드 엔지니어 15기',
+    period: '2025.02 - 2025.08',
+    title: '코드잇 스프린트 - 프론트엔드 엔지니어 15기',
     desc: '프론트엔드 기술 스택 교육 및 실무와 유사한 환경의 협업 프로젝트 수행.',
   },
   {
-    period: '2025.08 — 현재',
-    title: '인프런 — Docker · React Native · Java/Spring',
+    period: '2025.08 - 현재',
+    title: '인프런 - Docker · React Native · Java/Spring',
     desc: '개발환경 일관성(Docker), 앱 개발(React Native), 백엔드 확장(Java·Spring) 목적으로 수강.',
   },
   {
     period: '전문학사 · 졸업예정',
-    title: '학점은행제 — 영어영문학 전공',
+    title: '학점은행제 - 영어영문학 전공',
     desc: '현재 학위수여 신청 기간이 아니므로 대기 중.',
   },
 ];
