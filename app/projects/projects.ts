@@ -171,7 +171,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'dajeonghae',
-    title: '다정해 - 그룹 의사결정 앱',
+    title: '다정해 - 다 같이 정하는 약속 앱',
     org: '개인 프로젝트',
     period: '2026.08.10 - current',
     role: '기획 · 설계 · 개발',
