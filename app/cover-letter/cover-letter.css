@@ -1,0 +1,257 @@
+/* A4 자기소개서 - 화면에서는 PDF 미리보기처럼, 인쇄 시 본문이 자연스럽게 다음 장으로 흐른다.
+
+   app/resume/** 는 동결 라우트라 그쪽 클래스(.resume-*, .no-print)와 legacy 색 토큰
+   (text-ink 등)을 쓰지 않는다. 색은 아래 .cl-shell 의 지역 변수로만 쓰고,
+   입사지원서와 한 벌로 보이도록 값만 같게 맞췄다. 항상 라이트다. */
+
+.cl-shell {
+  --cl-ink: #1a1a1a;
+  --cl-charcoal: #343432;
+  --cl-mute: #6d6b65;
+  --cl-hairline: #d2cdc0;
+  --cl-on-ink: #f5efe0;
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--cl-charcoal);
+}
+
+/* 이름 붙인 페이지를 쓴다. 이름 없는 @page 는 입사지원서(margin: 0)와 전역에서 충돌한다.
+
+   여백은 @page 가 아니라 본문 쪽에서 준다. @page 여백은 인쇄 창에서 여백을 "없음"으로
+   두면(입사지원서를 뽑을 때 쓰는 설정이라 브라우저가 기억한다) 0으로 덮여, 글이 종이 끝에
+   붙어 나왔다. 그래서 @page 는 0으로 두고
+   - 좌우: 인쇄 시 .cl-sheet 의 padding
+   - 위아래: .cl-frame 표의 머리·꼬리 행(.cl-frame-gap). 쪽마다 반복된다
+   로 만든다. 인쇄 창 여백이 "기본값"이든 "없음"이든 결과가 같다. */
+@page cover-letter {
+  size: A4;
+  margin: 0;
+}
+
+.cl-frame {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.cl-frame td {
+  padding: 0;
+}
+.cl-frame-gap {
+  height: 15mm;
+}
+@media screen {
+  .cl-frame thead,
+  .cl-frame tfoot {
+    display: none;
+  }
+}
+
+.cl-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--cl-hairline);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  font-size: 0.78125rem;
+  color: var(--cl-mute);
+}
+.cl-bar a {
+  transition: color 150ms ease;
+}
+.cl-bar a:hover {
+  color: var(--cl-ink);
+}
+.cl-print-button {
+  border-radius: 9999px;
+  background: var(--cl-ink);
+  padding: 8px 20px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--cl-on-ink);
+  transition: transform 150ms ease;
+}
+.cl-print-button:active {
+  transform: scale(0.97);
+}
+
+.cl-sheet {
+  page: cover-letter;
+  width: 210mm;
+  max-width: 100%;
+  background: #ffffff;
+}
+
+.cl-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--cl-ink);
+  padding-bottom: 18px;
+}
+.cl-eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--cl-mute);
+}
+.cl-name {
+  margin-top: 10px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--cl-ink);
+}
+.cl-name span {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--cl-mute);
+}
+.cl-role {
+  margin-top: 6px;
+  font-size: 0.78125rem;
+  letter-spacing: 0.04em;
+  color: var(--cl-ink);
+}
+.cl-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+  font-size: 0.71875rem;
+  color: var(--cl-charcoal);
+}
+.cl-contact a:hover {
+  color: var(--cl-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cl-items {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cl-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--cl-hairline);
+  padding-bottom: 10px;
+  /* 머리줄만 장 끝에 남고 제목·본문이 다음 장으로 넘어가지 않게 */
+  break-after: avoid;
+}
+/* 크기 순서: 머리줄(대제목, 16px) > 문장 제목(중제목, 15px) > 본문(14px).
+   머리줄은 구분선 위에 놓여 항목의 대제목으로 읽히므로 가장 크다.
+   번호·항목 이름·요약어는 한 줄이라 크기를 같게 두고 굵기로만 구분한다 - 번호·이름 500, 요약어 600. */
+.cl-item-no {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cl-ink);
+}
+.cl-item-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cl-ink);
+}
+.cl-item-sep {
+  color: var(--cl-mute);
+}
+.cl-item-keyword {
+  font-weight: 600;
+}
+.cl-item-title {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--cl-ink);
+  word-break: keep-all;
+  text-wrap: balance;
+  break-after: avoid;
+}
+.cl-item-body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cl-item-body p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--cl-charcoal);
+  word-break: keep-all;
+  /* 문단 끝 한두 줄만 다음 장으로 넘어가는 것을 막는다 */
+  orphans: 2;
+  widows: 2;
+}
+
+.cl-pending {
+  border: 1px dashed var(--cl-hairline);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 0.8125rem;
+  color: var(--cl-mute);
+}
+
+@media screen {
+  .cl-shell {
+    background: #cacacb;
+    padding: 88px 16px 56px;
+  }
+  .cl-sheet {
+    margin: 0 auto;
+    min-height: 297mm;
+    padding: 15mm 17mm;
+    box-shadow: 0 10px 34px rgba(17, 17, 17, 0.16);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .cl-sheet {
+    padding: 28px 20px;
+  }
+  .cl-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cl-contact {
+    text-align: left;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+  }
+  .cl-screen-only {
+    display: none !important;
+  }
+  .cl-shell {
+    min-height: 0;
+    background: #ffffff;
+    padding: 0;
+  }
+  /* 좌우 여백. 위아래는 .cl-frame-gap 이 쪽마다 준다 */
+  .cl-sheet {
+    width: auto;
+    margin: 0;
+    padding: 0 17mm;
+    box-shadow: none;
+  }
+  .cl-shell * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
