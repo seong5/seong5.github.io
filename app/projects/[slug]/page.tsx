@@ -308,7 +308,7 @@ export default async function ProjectDetail({ params }: { params: Promise<Params
                   {project.retrospect.map((p) => (
                     <p
                       key={p}
-                      className="max-w-[44em] text-read text-muted-foreground text-pretty break-keep"
+                      className="max-w-[44em] text-read text-pretty break-keep"
                     >
                       {p}
                     </p>
